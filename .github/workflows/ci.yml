@@ -12,7 +12,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # macOS se prueba en release.yml, al preparar una versión: aquí, cuando GitHub no tiene
+        # equipos macOS libres, el trabajo se cancela y las pruebas de integración no se ejecutan.
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
