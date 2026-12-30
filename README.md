@@ -78,7 +78,7 @@ On Windows, use `.\mvnw.cmd javafx:run`.
 ./mvnw verify -Pintegration    # 82 tests in total, against a real MySQL (needs Docker)
 ```
 
-GitHub Actions runs the first command on Linux, macOS and Windows, and the second on Linux.
+For every change, GitHub Actions runs the first command on Linux and Windows, and the second on Linux. The macOS tests run when a release is built, before its installer.
 
 ## Project layout
 
