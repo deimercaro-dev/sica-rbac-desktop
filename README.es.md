@@ -341,7 +341,7 @@ Así, el guarda en un computador y la funcionaria en otro se ven en vivo solo co
 - **JDK 21**. No hace falta instalar Maven: se incluye `mvnw`.
 - **Docker** (para MySQL).
 
-Funciona en Windows, macOS y Linux. La CI compila y prueba en los tres.
+Funciona en Windows, macOS y Linux. La CI prueba cada cambio en Linux y Windows, y macOS al preparar una versión.
 
 ### Opción A: contenedor MySQL del curso (`jardineria-mysql`, puerto 3307)
 ```bash
@@ -443,7 +443,8 @@ La pantalla de inicio de sesión tiene accesos rápidos a estas cuentas.
 - **Arquitectura:** 7 reglas de ArchUnit (ver sección 4).
 - **Integración:** los 4 escenarios de ingreso de punta a punta contra MySQL 8 en un contenedor, más RBAC, bitácora
   inmutable, eventos entre instancias y el alcance por empresa del historial (`-Pintegration`: 82 pruebas en total).
-- **CI:** GitHub Actions compila y prueba en Ubuntu, Windows y macOS, y ejecuta la integración en Ubuntu.
+- **CI:** GitHub Actions compila y prueba cada cambio en Ubuntu y Windows, y ejecuta la integración en Ubuntu.
+  Las pruebas en macOS se ejecutan al preparar una versión, antes de generar su instalador.
 
 ## 14. Flujo de trabajo Git
 

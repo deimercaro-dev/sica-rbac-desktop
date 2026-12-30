@@ -3,6 +3,7 @@ name: Instaladores
 # Genera los instaladores nativos (.msi / .dmg / .deb) con jpackage.
 # - Al publicar una etiqueta v* (p. ej. v1.0.0) los adjunta al Release de GitHub.
 # - En las ramas release/** los genera como artefactos para validarlos antes de etiquetar.
+# - En macOS ejecuta antes las pruebas: si fallan, no se genera su instalador ni se publica la versión.
 # - Se puede lanzar a mano desde la pestaña Actions para probarlos sin publicar.
 on:
   push:
@@ -37,6 +38,12 @@ jobs:
           $bin = "C:\Program Files (x86)\WiX Toolset v3.14\bin"
           if (-not (Test-Path "$bin\candle.exe")) { choco install wixtoolset -y --no-progress }
           $bin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+
+      # ci.yml prueba en Linux y Windows; macOS se prueba aquí, antes de empaquetar
+      - name: Pruebas (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: ./mvnw -B verify
 
       - name: Empaquetar
         shell: bash
